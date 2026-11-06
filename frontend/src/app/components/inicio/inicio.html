@@ -1,0 +1,22 @@
+<section class="intro-section">
+  <p class="eyebrow">Sistema de gestión</p>
+  <h1>{{ nombreProyecto }}</h1>
+  <p class="description">{{ descripcion }}</p>
+</section>
+
+<section class="product-section" aria-labelledby="producto-titulo">
+  <div class="section-heading">
+    <h2 id="producto-titulo">Producto de ejemplo</h2>
+    <span>Datos del prototipo</span>
+  </div>
+  <article class="product-card">
+    <h3>{{ productoEjemplo.nombre }}</h3>
+    <p class="details">{{ productoEjemplo.descripcion }} · {{ productoEjemplo.tipo }}</p>
+    <dl>
+      <div><dt>Precio base</dt><dd>₡{{ productoEjemplo.precioBase }}</dd></div>
+      <div><dt>Categoría</dt><dd>{{ productoEjemplo.categoriaId }}</dd></div>
+      <div><dt>Existencias</dt><dd>{{ productoEjemplo.stock }} unidades</dd></div>
+    </dl>
+    <p class="summary">{{ resumenInventario }}</p>
+  </article>
+</section>
