@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Encabezado } from './components/encabezado/encabezado';
-import { Inicio } from './components/inicio/inicio';
 import { PiePagina } from './components/pie-pagina/pie-pagina';
 
 @Component({
-  selector: 'app-root', standalone: true,
-  imports: [Encabezado, Inicio, PiePagina],
-  templateUrl: './app.html', styleUrl: './app.css'
+  selector: 'app-root',
+  standalone: true,
+  imports: [Encabezado, RouterOutlet, PiePagina],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {}

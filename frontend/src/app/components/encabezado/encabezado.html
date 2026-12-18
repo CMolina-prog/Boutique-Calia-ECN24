@@ -1,6 +1,28 @@
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand">BOUTIQUE CALIA <small>Gestión de inventario y ventas</small></div>
-    <div class="stage">ECN-24 · Avance 1</div>
+    <div class="brand">
+      BOUTIQUE CALIA
+      <small>Gestión de inventario y ventas</small>
+    </div>
+    <div class="stage">ECN-24 · Avance 2</div>
   </div>
+
+  <nav class="menu">
+    <a routerLink="/"
+       routerLinkActive="activo"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+
+    <a routerLink="/productos"
+       routerLinkActive="activo"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Inventario
+    </a>
+
+    <a routerLink="/productos/nuevo"
+       routerLinkActive="activo">
+      Nuevo producto
+    </a>
+  </nav>
 </header>
