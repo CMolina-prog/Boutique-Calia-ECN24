@@ -1,1 +1,34 @@
-<p>productos works!</p>
+<h1>Inventario</h1>
+
+<p>Productos registrados: {{ productos().length }}</p>
+<p>Productos con stock bajo: {{ stockBajo() }}</p>
+
+<div class="acciones">
+  <input
+    type="text"
+    placeholder="Buscar producto..."
+    #buscar
+    (input)="busqueda.set(buscar.value)"
+  >
+
+  <a routerLink="/productos/nuevo">Nuevo producto</a>
+</div>
+
+@if (cargando()) {
+  <p>Cargando productos...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <div class="productos">
+    @for (p of filtrados(); track p.id) {
+
+      <app-producto-tarjeta
+        [producto]="p"
+        (verDetalle)="verDetalle($event)"
+      />
+
+    } @empty {
+      <p>No se encontraron productos.</p>
+    }
+  </div>
+}
