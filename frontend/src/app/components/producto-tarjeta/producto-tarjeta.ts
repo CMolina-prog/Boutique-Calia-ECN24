@@ -1,22 +1,17 @@
-<article class="tarjeta">
-  <h3>{{ producto().nombre }}</h3>
+import { Component, input, output } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { Producto } from '../../models/producto';
+import { EstadoStockPipe } from '../../pipes/estado-stock-pipe';
 
-  <p class="tipo">{{ producto().tipo }}</p>
+@Component({
+  selector: 'app-producto-tarjeta',
+  imports: [CurrencyPipe, EstadoStockPipe],
+  templateUrl: './producto-tarjeta.html',
+  styleUrl: './producto-tarjeta.css'
+})
+export class ProductoTarjeta {
 
-  <p class="precio">
-    {{ producto().precioBase | currency:'CRC':'symbol':'1.0-0' }}
-  </p>
+  producto = input.required<Producto>();
+  verDetalle = output<number>();
 
-  <p>Existencias: {{ producto().stock }} unidades</p>
-
-  <span class="estado"
-        [class.disponible]="producto().stock > 5"
-        [class.bajo]="producto().stock > 0 && producto().stock <= 5"
-        [class.agotado]="producto().stock === 0">
-    {{ producto().stock | estadoStock }}
-  </span>
-
-  <button (click)="verDetalle.emit(producto().id)">
-    Ver detalle
-  </button>
-</article>
+}
