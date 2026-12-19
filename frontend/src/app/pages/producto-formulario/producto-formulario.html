@@ -1,1 +1,56 @@
-<p>producto-formulario works!</p>
+<h1>{{ id() ? 'Editar producto' : 'Nuevo producto' }}</h1>
+
+@if (cargando()) {
+  <p>Cargando datos...</p>
+} @else {
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form #form="ngForm" (ngSubmit)="guardar()">
+
+    <label>Nombre del producto</label>
+    <input type="text" name="nombre"
+           [(ngModel)]="nombre" required>
+
+    <label>Precio en colones</label>
+    <input type="number" name="precioBase"
+           [(ngModel)]="precioBase" min="1" required>
+
+    <label>Existencias</label>
+    <input type="number" name="stock"
+           [(ngModel)]="stock" min="0" step="1" required>
+
+    <label>Categoría</label>
+    <select name="categoriaId"
+            [(ngModel)]="categoriaId" required>
+
+      <option [ngValue]="null">Seleccione una categoría</option>
+
+      @for (c of categorias(); track c.id) {
+        <option [ngValue]="c.id">{{ c.nombre }}</option>
+      }
+
+    </select>
+
+    <label>Tipo de producto</label>
+    <select name="tipo" [(ngModel)]="tipo" required>
+      <option value="prenda">Prenda</option>
+      <option value="accesorio">Accesorio</option>
+    </select>
+
+    <label>Descripción</label>
+    <textarea name="descripcion"
+              [(ngModel)]="descripcion"
+              rows="3"></textarea>
+
+    <button type="submit"
+            [disabled]="form.invalid || guardando()">
+      {{ guardando() ? 'Guardando...' : 'Guardar producto' }}
+    </button>
+
+    <a routerLink="/productos">Cancelar</a>
+
+  </form>
+}

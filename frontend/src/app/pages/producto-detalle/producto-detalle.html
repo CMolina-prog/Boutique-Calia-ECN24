@@ -1,1 +1,34 @@
-<p>producto-detalle works!</p>
+<h1>Detalle del producto</h1>
+
+@if (cargando()) {
+  <p>Cargando producto...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else if (producto(); as p) {
+
+  <article class="detalle">
+    <h2>{{ p.nombre }}</h2>
+
+    <p>Tipo: {{ p.tipo }}</p>
+    <p>Precio: {{ p.precioBase | currency:'CRC':'symbol':'1.0-0' }}</p>
+    <p>Existencias: {{ p.stock }} unidades</p>
+    <p>Categoría: {{ p.categoriaId }}</p>
+    <p>Estado: {{ p.stock | estadoStock }}</p>
+    <p>Descripción: {{ p.descripcion || 'Sin descripción' }}</p>
+
+    <a [routerLink]="['/productos', p.id, 'editar']">
+      Editar producto
+    </a>
+    <button type="button"
+        (click)="eliminar()"
+        [disabled]="eliminando()">
+  {{ eliminando() ? 'Eliminando...' : 'Eliminar producto' }}
+</button>
+
+@if (errorEliminar()) {
+  <p>{{ errorEliminar() }}</p>
+}
+  </article>
+}
+
+<a routerLink="/productos">Volver al inventario</a>
